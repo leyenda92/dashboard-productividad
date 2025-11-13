@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Productividad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Dashboard de Productividad</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">🌙</button>
+    </header>
+
+    <div class="dashboard">
+      <div class="card">
+        <h2>📊 Estadísticas</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value" id="totalTasks">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="completedTasks">0</div>
+            <div class="stat-label">Completadas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="pendingTasks">0</div>
+            <div class="stat-label">Pendientes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⏱️ Pomodoro</h2>
+        <div class="pomodoro">
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="work">Trabajo</button>
+            <button class="mode-btn" data-mode="break">Descanso</button>
+          </div>
+          <div class="timer" id="timer">25:00</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="startTimer">Iniciar</button>
+            <button class="btn" id="resetTimer">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Nueva Tarea</h2>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskTitle">Título</label>
+          <input type="text" id="taskTitle" placeholder="Escribe tu tarea..." required>
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">Prioridad</label>
+          <select id="taskPriority">
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="taskDeadline">Fecha límite</label>
+          <input type="date" id="taskDeadline">
+        </div>
+        <button type="submit" class="btn btn-primary">Agregar Tarea</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>📝 Tareas</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="pending">Pendientes</button>
+        <button class="filter-btn" data-filter="completed">Completadas</button>
+        <button class="filter-btn" data-filter="high">Alta Prioridad</button>
+      </div>
+      <div class="task-list" id="taskList">
+        <div class="empty-state">No hay tareas</div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
